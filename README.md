@@ -20,6 +20,9 @@ What [`default.json`](default.json) does:
   (`windows`, `windows-core`, …) are the exception: they get their own PR
   that never merges itself, since their versions move separately and a
   mismatch would hold up every other crate.
+- **Go modules are tidied:** every Go module update runs `go mod tidy`,
+  digest and major updates included, so `go.sum` keeps every hash the
+  module's packages and tools need.
 - **Toolchains move together:** Go, Node and Rust in `mise.toml` and the
   Dockerfile's builder image share a PR.
 - **Patches merge themselves** once the repo's PR checks pass. A repo with no

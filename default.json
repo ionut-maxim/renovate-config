@@ -19,7 +19,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Versions pinned in workflows with a '# renovate: datasource=\u2026 depName=\u2026' comment on the line above, such as the mise version that reads each repo's mise.lock.",
+      "description": "Versions pinned in workflows with a '# renovate: datasource=… depName=…' comment on the line above, such as the mise version that reads each repo's mise.lock.",
       "managerFilePatterns": [
         "/^\\.github/workflows/.+\\.ya?ml$/"
       ],
@@ -53,6 +53,12 @@
       "matchUpdateTypes": [
         "minor",
         "patch"
+      ]
+    },
+    {
+      "description": "go mod tidy runs after every Go module update, digests and majors included. A digest update without it left go.sum missing a tool's hash (NIN-630).",
+      "matchManagers": [
+        "gomod"
       ],
       "postUpdateOptions": [
         "gomodTidy"
