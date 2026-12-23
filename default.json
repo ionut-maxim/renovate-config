@@ -75,6 +75,18 @@
       ]
     },
     {
+      "description": "A 0.x crate's minor version is a breaking release to Cargo (0.12 to 0.13), though Renovate calls it minor. Each comes as its own PR, always reviewed, so one that needs code changes can't hold up the other crates.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "/^[~^=]?\\s*0\\./",
+      "groupName": null,
+      "automerge": false
+    },
+    {
       "description": "The windows-rs crates (windows, windows-core, windows-implement, …) come out on separate version lines, and a newer windows-core can't build with an older windows. They get their own PR that never merges itself, so a mismatch can't hold up the other crates; close it and Renovate skips that version.",
       "groupName": "windows-rs",
       "matchManagers": [
