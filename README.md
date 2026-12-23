@@ -20,6 +20,9 @@ What [`default.json`](default.json) does:
   (`windows`, `windows-core`, …) are the exception: they get their own PR
   that never merges itself, since their versions move separately and a
   mismatch would hold up every other crate.
+- **Breaking 0.x crates come alone:** Cargo treats a minor bump of a 0.x crate
+  (`0.12` to `0.13`) as breaking, so each gets its own PR, always reviewed.
+  The other crates stay in the grouped PR.
 - **Go modules are tidied:** every Go module update runs `go mod tidy`,
   digest and major updates included, so `go.sum` keeps every hash the
   module's packages and tools need.
